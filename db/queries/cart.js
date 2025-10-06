@@ -24,7 +24,19 @@ export async function addCartProduct(userId, productId, quantity) {
   return result.rows[0];
 }
 
-// 🔒 `DELETE /Cart/:id`
+// 🔒 `PUT /Cart`
+export async function updateCartProduct(userId, productId, quantity) {
+  const result = await db.query(
+    `
+        UPDATE Cart
+        SET quantity = quantity + 1
+        WHERE user_id = $1 AND product_id = $2`,
+    [userId, productId, quantity]
+  );
+  return result.rows[0];
+}
+
+// 🔒 `DELETE /Cart`
 export async function deleteCartProduct(userId, productId) {
   const result = await db.query(
     `

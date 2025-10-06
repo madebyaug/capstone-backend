@@ -17,7 +17,7 @@ export async function createUser(username, password) {
   return user;
 }
 
-// `GET /user`
+// 🔒 `GET /user`
 export async function getUserByUsernameAndPassword(username, password) {
   const sql = `
   SELECT *
@@ -46,4 +46,10 @@ export async function getUserById(id) {
     rows: [user],
   } = await db.query(sql, [id]);
   return user;
+}
+
+// `GET /user`
+export async function getUsers() {
+  const result = await db.query(`SELECT * FROM users`);
+  return result.rows;
 }

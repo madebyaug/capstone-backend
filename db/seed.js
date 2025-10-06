@@ -1,5 +1,4 @@
 import db from "#db/client";
-import { createUser } from "#db/queries/users";
 
 await db.connect();
 await seed();
@@ -7,8 +6,6 @@ await db.end();
 console.log("🌱 Database seeded.");
 
 async function seed() {
-  await createUser("foo", "bar");
-
   await db.query(`
     INSERT INTO tags (name, description)
     VALUES
@@ -21,70 +18,70 @@ async function seed() {
     `);
 
   await db.query(`
-    INSERT INTO products (title, price, discounted, available, description, spec, image)
+    INSERT INTO products (title, price, discounted, available, description, spec, images)
     VALUES
       ('A Self-Portrait of a Black Man in America', 
       3000.00, null, true,
       'Gorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur tempus urna at turpis condimentum lobortis. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. 
       Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur tempus urna at turpis condimentum lobortis. (500 characters max)',
       'Rorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Rorem ipsum dolor sit amet, consectetur adipiscing elit. (200 characters max)',
-      '{"/products/1/a.png", "/products/1/b.png", "/products/1/c.png"}'),
+      '{"/src/assets/img/1a.png", "/src/assets/img/1b.png", "/src/assets/img/1c.png"}'),
 
       ('$Not Junk', 
       null, null, null,
       'Gorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur tempus urna at turpis condimentum lobortis. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. 
       Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur tempus urna at turpis condimentum lobortis. (500 characters max)',
       'Rorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Rorem ipsum dolor sit amet, consectetur adipiscing elit. (200 characters max)',
-      '{"/products/2/a.png", "/products/2/b.png", "/products/2/c.png"}'),
+      '{"/src/assets/img/2a.png", "/src/assets/img/2b.png", "/src/assets/img/2c.png"}'),
 
       ('Black Maybe', 
       75.99, null, true,
       'Gorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur tempus urna at turpis condimentum lobortis. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. 
       Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur tempus urna at turpis condimentum lobortis. (500 characters max)',
       'Rorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Rorem ipsum dolor sit amet, consectetur adipiscing elit. (200 characters max)',
-      '{"/products/3/a.png", "/products/3/b.png", "/products/3/c.png"}'),
+      '{"/src/assets/img/3a.png", "/src/assets/img/3b.png", "/src/assets/img/3c.png"}'),
       
       ('For My Onlyfans', 
       null, null, null,
       'Gorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur tempus urna at turpis condimentum lobortis. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. 
       Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur tempus urna at turpis condimentum lobortis. (500 characters max)',
       'Rorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Rorem ipsum dolor sit amet, consectetur adipiscing elit. (200 characters max)',
-      '{"/products/4/a.png", "/products/4/b.png", "/products/4/c.png"}'),
+      '{"/src/assets/img/4a.png", "/src/assets/img/4b.png", "/src/assets/img/4c.png"}'),
       
       ('The Greedy', 
       49.99, 25.99, true,
       'Gorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur tempus urna at turpis condimentum lobortis. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. 
       Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur tempus urna at turpis condimentum lobortis. (500 characters max)',
       'Rorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Rorem ipsum dolor sit amet, consectetur adipiscing elit. (200 characters max)',
-      '{"/products/5/a.png", "/products/5/b.png", "/products/5/c.png"}'),
+      '{"/src/assets/img/5a.png", "/src/assets/img/5b.png", "/src/assets/img/5c.png"}'),
       
       ('Dreamsoul', 
       49.99, null, true,
       'Gorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur tempus urna at turpis condimentum lobortis. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. 
       Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur tempus urna at turpis condimentum lobortis. (500 characters max)',
       'Rorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Rorem ipsum dolor sit amet, consectetur adipiscing elit. (200 characters max)',
-      '{"/products/5/a.png", "/products/5/b.png", "/products/5/c.png"}'),
+      '{"/src/assets/img/6a.png", "/src/assets/img/6b.png", "/src/assets/img/6c.png"}'),
       
       ('BOF: We Outside Outside', 
       null, null, null,
       'Gorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur tempus urna at turpis condimentum lobortis. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. 
       Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur tempus urna at turpis condimentum lobortis. (500 characters max)',
       'Rorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Rorem ipsum dolor sit amet, consectetur adipiscing elit. (200 characters max)',
-      '{"/products/6/a.png", "/products/6/b.png", "/products/6/c.png"}'),
+      '{"/src/assets/img/7a.png", "/src/assets/img/7b.png", "/src/assets/img/7c.png"}'),
       
       ('Failed Company Card', 
       null, null, null,
       'Gorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur tempus urna at turpis condimentum lobortis. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. 
       Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur tempus urna at turpis condimentum lobortis. (500 characters max)',
       'Rorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Rorem ipsum dolor sit amet, consectetur adipiscing elit. (200 characters max)',
-      '{"/products/6/a.png", "/products/6/b.png", "/products/6/c.png"}'),
+      '{"/src/assets/img/8a.png", "/src/assets/img/8b.png", "/src/assets/img/8c.png"}'),
       
       ('Benjamin Edgar Mug', 
-      100.00, null, true,
+      100.00, null, false,
       'Gorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur tempus urna at turpis condimentum lobortis. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. 
       Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur tempus urna at turpis condimentum lobortis. (500 characters max)',
       'Rorem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Rorem ipsum dolor sit amet, consectetur adipiscing elit. (200 characters max)',
-      '{"/products/6/a.png", "/products/6/b.png", "/products/6/c.png"}');
+      '{"/src/assets/img/9a.png", "/src/assets/img/9b.png", "/src/assets/img/9c.png"}');
     `);
 
   await db.query(`

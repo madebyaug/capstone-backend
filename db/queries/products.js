@@ -18,15 +18,20 @@ export async function getProduct(productId) {
   return result.rows[0];
 }
 
-// `GET /products/:id/order`
-export async function getOrdersWithProduct(productId, userId) {
+// `GET /products/:id/tags`
+export async function getProductTags(productId) {
   const result = await db.query(
     `
-        SELECT orders.*
-        FROM orders
-        JOIN orders_products ON orders.id = orders_products.order_id
-        WHERE orders_products.product_id = $1 AND orders.user_id = $2`,
-    [productId, userId]
+    SELECT id, name
+    FROM tags
+    JOIN products_tags ON tags.id = products_tags.tag_id
+    WHERE products_tags.product_id = $1`,
+    [productId]
   );
   return result.rows;
 }
+
+// -- joined tag / p_tag
+//   -- tag_id = p_tag(id),
+//   -- name,
+//   -- product_id = product(id)

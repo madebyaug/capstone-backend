@@ -3,10 +3,11 @@ const app = express();
 export default app;
 
 // Router
-import usersRouter from "#api/users";
-import productsRouter from "#api/users";
-import cartRouter from "#api/users";
+import usersRouter from "./api/users.js";
+import productsRouter from "./api/products.js";
+import cartRouter from "./api/cart.js";
 import ordersRouter from "./api/orders.js";
+import tagsRouter from "./api/tags.js";
 
 import getUserFromToken from "#middleware/getUserFromToken";
 import handlePostgresErrors from "#middleware/handlePostgresErrors";
@@ -22,13 +23,14 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use(getUserFromToken);
 
-// app.get("/", (req, res) => res.send("Welcome to SHOP AUG SVCS!"));
+app.get("/", (req, res) => res.send(`Welcome to Shop-Aug-Svcs Database!`));
 
 // Route
-app.use("/user", usersRouter); // User Data
+app.use("/users", usersRouter); // User Data
 app.use("/products", productsRouter);
 app.use("/orders", ordersRouter); // TrackOrder
 app.use("/cart", cartRouter);
+app.use("/tags", tagsRouter);
 
 //! Errors
 app.use(handlePostgresErrors);
