@@ -1,16 +1,25 @@
 import db from "#db/client";
 
 // 🔒 `POST /orders`
-export async function createOrder(date, note, userId) {
+export async function createOrder(orderId, productId, quantity) {
   const result = await db.query(
     `
-        INSERT INTO orders (date, note, user_id)
+        INSERT INTO orders_products (order_id, product_id, quantity)
         VALUES ($1, $2, $3)
         RETURNING *`,
-    [date, note, userId]
+    [orderId, productId, quantity]
   );
   return result.rows[0];
 }
+
+// create table orders_products (
+//   order_id int not null references orders(id) on delete cascade,
+//   product_id int not null references products(id) on delete restrict,
+//   quantity int not null,
+//   -- size text check (size in ('s', 'm', 'l', 'xl', 'xxl')),
+//   -- variation text check (variation in ('normal', 'distressed', 'vintage')),
+//   unique (order_id, product_id)
+// );
 
 // 🔒 `GET /orders`
 export async function getOrders() {

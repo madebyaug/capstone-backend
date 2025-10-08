@@ -37,15 +37,14 @@ export async function getUserByUsernameAndPassword(username, password) {
 
 // `GET /user/:id`
 export async function getUserById(id) {
-  const sql = `
+  const result = await db.query(
+    `
   SELECT *
   FROM users
-  WHERE id = $1
-  `;
-  const {
-    rows: [user],
-  } = await db.query(sql, [id]);
-  return user;
+  WHERE id = $1`,
+    [id]
+  );
+  return result.rows[0];
 }
 
 // `GET /user`

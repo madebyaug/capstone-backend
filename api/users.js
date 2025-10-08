@@ -25,9 +25,10 @@ router.route("/").get(async (req, res, next) => {
 //* `GET /user/:id`
 router.route("/:id").get(async (req, res, next) => {
   try {
-    console.log("- users list");
-    const users = await getUserById();
-    res.send(users);
+    const userId = Number(req.params.id);
+    console.log(`- get user, ${userId}`);
+    const result = await getUserById(userId);
+    res.send(result);
   } catch (err) {
     next(err);
   }

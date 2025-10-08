@@ -23,14 +23,18 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use(getUserFromToken);
 
-app.get("/", (req, res) => res.send(`Welcome to Shop-Aug-Svcs Database!`));
-
 // Route
 app.use("/users", usersRouter); // User Data
 app.use("/products", productsRouter);
 app.use("/orders", ordersRouter); // TrackOrder
 app.use("/cart", cartRouter);
 app.use("/tags", tagsRouter);
+
+//* Index
+app.get("/", (req, res) => {
+  console.log(`- database online`);
+  res.send(`Welcome to Shop-Aug-Svcs Database!`);
+});
 
 //! Errors
 app.use(handlePostgresErrors);

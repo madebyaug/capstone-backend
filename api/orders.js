@@ -7,23 +7,27 @@ const router = express.Router();
 export default router;
 
 //* 🔒 All routes require user
-router.use(requireUser);
+// router.use(requireUser);
 
 //* 🔒 `POST /orders`
 // sends 400 if request body does not include a `date`
-router.post("/", requireBody(["date", "note"]), async (req, res, next) => {
-  try {
-    console.log(`- create user order`);
-    const { date, note } = req.body;
-    // creates a new order by the logged-in user
-    const order = await createOrder(date, note, req.user.id);
-    // sends it with status 201
-    res.status(201).send(order);
-  } catch (err) {
-    console.error(err);
-    next(err);
+router.post(
+  "/",
+  requireBody(["productId", "quantity"]),
+  async (req, res, next) => {
+    try {
+      console.log(`- user order created`);
+      const { orderId, productId, quantity } = req.body;
+      // creates a new order by the logged-in user
+      const order = await createOrder(orderId, productId, quantity);
+      // sends it with status 201
+      res.status(201).send(order);
+    } catch (err) {
+      console.error(err);
+      next(err);
+    }
   }
-});
+);
 
 //* `GET /orders`
 router.get("/", async (req, res, next) => {
